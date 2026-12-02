@@ -42,74 +42,174 @@ header.top nav { display: flex; gap: var(--space-4); align-items: center; min-he
 header.top a { text-decoration: none; color: var(--color-muted); white-space: nowrap; }
 header.top a:hover { color: var(--color-ink); }
 header.top .mark { font-family: var(--font-display); color: var(--color-ink); margin-right: auto; }
-.hero { padding: var(--space-16) 0 var(--space-12); display: grid; gap: var(--space-8); }
-@media (min-width: 860px) { .hero { grid-template-columns: 1.15fr 0.85fr; align-items: end; } }
+.hero { padding: var(--space-16) 0 var(--space-8); }
 .kicker { font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); font-weight: 600; }
 h1 { font-size: var(--text-2xl); max-width: 18ch; }
 .lede { color: var(--color-muted); max-width: 42rem; margin-top: var(--space-4); }
-.quote { border-left: 3px solid var(--color-accent); padding: var(--space-2) 0 var(--space-2) var(--space-5); font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.35; }
-.cite { display: block; margin-top: var(--space-3); font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-muted); }
-section { padding: var(--space-12) 0; border-top: 1px solid var(--color-line); }
-h2 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
-.grid-3 { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
-@media (min-width: 800px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
-.card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); padding: var(--space-5); }
-.card h3 { font-size: var(--text-lg); margin-bottom: var(--space-2); }
-.card p, .note { color: var(--color-muted); font-size: var(--text-sm); }
-.num { font-family: var(--font-display); color: var(--color-accent); font-size: var(--text-sm); }
-.actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
-.choice, .peel-btn, .item, .check {
+section { padding: var(--space-8) 0 var(--space-12); }
+h2 { font-size: var(--text-xl); }
+.choice {
   border: 1px solid var(--color-ink); border-radius: 999px; padding: 0.55rem 1rem;
-  background: transparent; color: var(--color-ink); font-size: var(--text-sm); text-align: left;
+  background: transparent; color: var(--color-ink); font-size: var(--text-sm);
 }
-.peel-btn { background: var(--color-ink); color: #fbf7f0; border-radius: 999px; }
-.choice[aria-pressed="true"], .check[aria-pressed="true"] { background: var(--color-leaf); color: #f6efe4; border-color: var(--color-leaf); }
-.item { display: block; width: 100%; border-radius: 12px; background: var(--color-surface); margin-bottom: var(--space-2); }
-.item.good { border-color: var(--color-leaf); background: #e7efe8; }
-.item.bad { border-color: var(--color-accent); background: #f6e6df; }
-.verdict, .qchip { margin-top: var(--space-3); padding: var(--space-4); border-radius: var(--radius); background: #efe4d4; font-size: var(--text-sm); }
-.lab { display: grid; gap: var(--space-6); margin-top: var(--space-6); }
-@media (min-width: 860px) { .lab { grid-template-columns: 1fr 1fr; } }
-.stat { font-family: var(--font-display); font-size: var(--text-xl); }
-.meter { height: 8px; background: var(--color-line); border-radius: 99px; margin-top: var(--space-4); overflow: hidden; }
-.meter span { display: block; height: 100%; width: 0; background: var(--color-leaf); }
-.checks { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
-.check { border-radius: 12px; width: 100%; background: var(--color-surface); }
-footer { padding: var(--space-10) 0 var(--space-16); color: var(--color-muted); font-size: var(--text-sm); }
-.index-list { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
-.index-list a.row {
+.note { color: var(--color-muted); font-size: var(--text-sm); }
+
+.index-list a.row, .index-list div.row {
   display: grid; gap: 0.2rem; text-decoration: none; color: inherit;
   background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); padding: var(--space-4) var(--space-5);
 }
 .index-list a.row:hover { border-color: var(--color-accent); }
 .index-list .who { font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); font-weight: 600; }
+.chapter { margin-top: var(--space-10); }
+.chapter h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.filters button[aria-pressed="true"] { background: var(--color-ink); color: #fbf7f0; }
+.tag { font-size: var(--text-xs); color: var(--color-leaf); font-weight: 600; }
+
+footer { padding: var(--space-10) 0 var(--space-16); color: var(--color-muted); font-size: var(--text-sm); border-top: 1px solid var(--color-line); }
 </style>
 </head><body>
-<header class="top"><nav class="wrap"><a class="mark" href="#top">Unity of Science</a></nav></header>
-<main><div class="wrap hero">
-  <div>
-    <p class="kicker">Signup pages</p>
-    <h1>One page for each signed-up idea</h1>
-    <p class="lede">These pages read ideas claimed by Thea, Paco, Linda, and Jiaxin. Each link opens that idea’s GitHub Pages site.</p>
-  </div>
+<header class="top"><nav class="wrap"><a class="mark" href="#top">Unity of Science</a><a href="#ideas">All ideas</a></nav></header>
+<main id="top"><div class="wrap hero">
+  <p class="kicker">Signup sheet</p>
+  <h1>Every idea on the sheet</h1>
+  <p class="lede">Sixty-six ideas from the signup sheet, grouped by chapter. Seventeen already have their own page. The rest are listed here only.</p>
+  <div class="filters" role="group" aria-label="Filter by sharer"><button class="choice" type="button" data-who="All" aria-pressed="true">All</button>
+<button class="choice" type="button" data-who="Thea" aria-pressed="false">Thea</button>
+<button class="choice" type="button" data-who="Paco" aria-pressed="false">Paco</button>
+<button class="choice" type="button" data-who="Linda" aria-pressed="false">Linda</button>
+<button class="choice" type="button" data-who="Jiaxin" aria-pressed="false">Jiaxin</button>
+<button class="choice" type="button" data-who="Zeyu" aria-pressed="false">Zeyu</button>
+<button class="choice" type="button" data-who="Chunmei" aria-pressed="false">Chunmei</button>
+<button class="choice" type="button" data-who="Coco" aria-pressed="false">Coco</button>
+<button class="choice" type="button" data-who="Kejian" aria-pressed="false">Kejian</button>
+<button class="choice" type="button" data-who="Xinyao" aria-pressed="false">Xinyao</button>
+<button class="choice" type="button" data-who="Jacky" aria-pressed="false">Jacky</button>
+<button class="choice" type="button" data-who="Unassigned" aria-pressed="false">Unassigned</button></div>
 </div>
-<section><div class="wrap"><h2>The ideas</h2><div class="index-list"><a class="row" href="https://PHC1125.github.io/UnityOfScience-CompactModels/"><span class="who">Linda · Chapter 1</span><strong>Science means observing Nature and building compact models that predict what has not yet been seen.</strong><span class="note">A model earns its keep by predicting</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-NatureRepeatability/"><span class="who">Thea · Chapter 1</span><strong>Nature&#x27;s repeatability is assumed, not proved. The book is semi-historical, evidence-first, and tied to technology.</strong><span class="note">Repeatability is hoped, not proved</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-ProbingQuestions/"><span class="who">Paco · Chapter 1</span><strong>Main message: asking probing questions matters more than collecting facts. Learning raises more questions.</strong><span class="note">Asking is the skill. Facts are the residue.</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-JupiterMoons/"><span class="who">Paco · Chapter 4</span><strong>Galileo&#x27;s telescope and Jupiter&#x27;s moons: a solar system in miniature, which weakened geocentrism.</strong><span class="note">A week to see a solar system in miniature</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-FiniteSpeedOfLight/"><span class="who">Paco · Chapter 4</span><strong>Light has a finite speed. Galileo tried to measure it; later astronomy fixed the value.</strong><span class="note">Lanterns failed. Io did not.</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-LadderErrorScales/"><span class="who">Thea · Chapter 6</span><strong>Distances are built rung by rung. An error on a lower rung scales every rung above it.</strong><span class="note">A miss on the first rung climbs with you</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-MoonAndRadar/"><span class="who">Thea · Chapter 6</span><strong>Moon by parallax; solar-system scale from Kepler&#x27;s third law, later radar.</strong><span class="note">One radar echo, then every planet</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-StellarParallax/"><span class="who">Thea · Chapter 6</span><strong>Nearby stars by parallax, using Earth&#x27;s orbit as the baseline.</strong><span class="note">A star shifts only if Earth moves</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-LeavittCepheids/"><span class="who">Thea · Chapter 6</span><strong>Cepheid period-luminosity relation reaches other galaxies.</strong><span class="note">Same cloud, so the period can mean distance</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-HubbleRedshift/"><span class="who">Thea · Chapter 6</span><strong>Hubble&#x27;s redshift-distance relation: recession speed is proportional to distance.</strong><span class="note">Stretch the band, the gaps grow with the gaps</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-FossilsAreRare/"><span class="who">Linda · Chapter 15</span><strong>A fossil is a preserved remain or trace. Most dead organisms never fossilize.</strong><span class="note">Most of the dead leave nothing</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-ShellsOnMountains/"><span class="who">Linda · Chapter 15</span><strong>Early scientific work includes marine shells found far inland.</strong><span class="note">The mountain came up. The shells did not climb.</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-NamingDinosaurs/"><span class="who">Linda · Chapter 15</span><strong>Dinosaur discoveries turned scattered bones into a distinct extinct group.</strong><span class="note">A tooth, a name, a nearly whole skeleton</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-SauropodQuestions/"><span class="who">Jiaxin · Chapter 16</span><strong>A case study: first appearance, size, locomotion, diet, breathing, temperature, disease, defense, and range.</strong><span class="note">Thirteen questions, few secure answers</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-BirdlikeBreathing/"><span class="who">Jiaxin · Chapter 16</span><strong>Giant herbivores on every continent. Bird-like air sacs are a plausible way to breathe with a long neck.</strong><span class="note">A diaphragm may not reach the head</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-MixedEvidence/"><span class="who">Jiaxin · Chapter 16</span><strong>Evidence is mixed and often speculative: bone isotopes, tail-as-whip, growth lines, and egg clutches.</strong><span class="note">Not all clues are the same strength</span></a>
-<a class="row" href="https://PHC1125.github.io/UnityOfScience-LargestLandAnimals/"><span class="who">Jiaxin · Chapter 16</span><strong>They remain the largest land animals known, and many questions are still open.</strong><span class="note">The record stands. The reasons do not.</span></a></div></div></section>
+<section id="ideas"><div class="wrap">
+<div class="chapter" id="ch1"><h3>Chapter 1. Overview of the book</h3><div class="index-list">
+<a class="row" data-who="Linda" href="https://phc1125.github.io/UnityOfScience-CompactModels/"><span class="who">Linda · Chapter 1</span><strong>Science means observing Nature and building compact models that predict what has not yet been seen.</strong><span class="tag">Page ready</span></a>
+<div class="row" data-who="Zeyu"><span class="who">Zeyu · Chapter 1</span><strong>Unity of science: one world, one method, and models that cross disciplines. Prefer the simpler model when fits are equal.</strong><span class="note">No page yet</span></div>
+<a class="row" data-who="Thea" href="https://phc1125.github.io/UnityOfScience-NatureRepeatability/"><span class="who">Thea · Chapter 1</span><strong>Nature&#x27;s repeatability is assumed, not proved. The book is semi-historical, evidence-first, and tied to technology.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Paco" href="https://phc1125.github.io/UnityOfScience-ProbingQuestions/"><span class="who">Paco · Chapter 1</span><strong>Main message: asking probing questions matters more than collecting facts. Learning raises more questions.</strong><span class="tag">Page ready</span></a>
+</div></div>
+<div class="chapter" id="ch2"><h3>Chapter 2. Early ideas about the universe</h3><div class="index-list">
+<div class="row" data-who="Chunmei"><span class="who">Chunmei · Chapter 2</span><strong>Day, month, and year come from sky cycles. The week does not. Calendars were practical tools.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 2</span><strong>Solar day versus sidereal day: they differ because Earth moves around the Sun.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Coco"><span class="who">Coco · Chapter 2</span><strong>Planets wander and sometimes move backward. Early Greek models put Earth at the center and used epicycles.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch3"><h3>Chapter 3. Models of motions on the sky</h3><div class="index-list">
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 3</span><strong>Ptolemy&#x27;s geocentric model fitted the data with deferents and epicycles, but was hard to build.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 3</span><strong>Copernicus put the Sun near the center, yet his predictions were not clearly better or easier.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 3</span><strong>Tycho Brahe: better observations, plus a hybrid model (planets around the Sun; Sun and Moon around Earth).</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 3</span><strong>Kepler: ellipses, equal areas in equal times, and period squared scales with semi-major axis cubed.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch4"><h3>Chapter 4. The telescope and the speed of light</h3><div class="index-list">
+<a class="row" data-who="Paco" href="https://phc1125.github.io/UnityOfScience-JupiterMoons/"><span class="who">Paco · Chapter 4</span><strong>Galileo&#x27;s telescope and Jupiter&#x27;s moons: a solar system in miniature, which weakened geocentrism.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Paco" href="https://phc1125.github.io/UnityOfScience-FiniteSpeedOfLight/"><span class="who">Paco · Chapter 4</span><strong>Light has a finite speed. Galileo tried to measure it; later astronomy fixed the value.</strong><span class="tag">Page ready</span></a>
+</div></div>
+<div class="chapter" id="ch5"><h3>Chapter 5. Gravitation, planets, and relativity</h3><div class="index-list">
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 5</span><strong>Newton: F = ma and gravity falls as 1/r^2. This explains Kepler&#x27;s laws.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 5</span><strong>Herschel found Uranus. Irregularities in its orbit led to the prediction of Neptune.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 5</span><strong>Mercury&#x27;s perihelion advances faster than Newton&#x27;s theory allows.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 5</span><strong>Special relativity: the laws of physics and the speed of light are the same for observers in uniform motion.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 5</span><strong>General relativity: mass curves spacetime and accounts for Mercury&#x27;s extra advance.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch6"><h3>Chapter 6. The cosmic distance ladder</h3><div class="index-list">
+<a class="row" data-who="Thea" href="https://phc1125.github.io/UnityOfScience-LadderErrorScales/"><span class="who">Thea · Chapter 6</span><strong>Distances are built rung by rung. An error on a lower rung scales every rung above it.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Thea" href="https://phc1125.github.io/UnityOfScience-MoonAndRadar/"><span class="who">Thea · Chapter 6</span><strong>Moon by parallax; solar-system scale from Kepler&#x27;s third law, later radar.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Thea" href="https://phc1125.github.io/UnityOfScience-StellarParallax/"><span class="who">Thea · Chapter 6</span><strong>Nearby stars by parallax, using Earth&#x27;s orbit as the baseline.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Thea" href="https://phc1125.github.io/UnityOfScience-LeavittCepheids/"><span class="who">Thea · Chapter 6</span><strong>Cepheid period-luminosity relation reaches other galaxies.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Thea" href="https://phc1125.github.io/UnityOfScience-HubbleRedshift/"><span class="who">Thea · Chapter 6</span><strong>Hubble&#x27;s redshift-distance relation: recession speed is proportional to distance.</strong><span class="tag">Page ready</span></a>
+</div></div>
+<div class="chapter" id="ch7"><h3>Chapter 7. Cosmic microwave background</h3><div class="index-list">
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 7</span><strong>An expanding universe (Lemaitre) implies a hot early phase and leftover black-body radiation.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 7</span><strong>Penzias and Wilson found the cosmic microwave background. Tiny temperature ripples seeded later structure.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch8"><h3>Chapter 8. Dark matter and dark energy</h3><div class="index-list">
+<div class="row" data-who="Kejian"><span class="who">Kejian · Chapter 8</span><strong>Galaxy and cluster motions imply unseen mass. Dark matter is inferred, not seen.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Kejian"><span class="who">Kejian · Chapter 8</span><strong>Distant supernovae show expansion is speeding up, which points to dark energy.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Kejian"><span class="who">Kejian · Chapter 8</span><strong>Open puzzles: matter over antimatter, why gravity is so weak, and untestable multiverse ideas.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch10"><h3>Chapter 10. Earth&#x27;s innards</h3><div class="index-list">
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 10</span><strong>P and S waves map Earth&#x27;s interior. S waves do not pass through liquid, so the outer core is liquid.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 10</span><strong>The P-S time gap locates earthquakes. The Richter scale measures size.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 10</span><strong>A global seismic network gives a layered Earth and rough temperatures from crust to center.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 10</span><strong>Fracking can trigger earthquakes and risk water contamination.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch11"><h3>Chapter 11. The age of the Earth</h3><div class="index-list">
+<div class="row" data-who="Chunmei"><span class="who">Chunmei · Chapter 11</span><strong>Early cooling arguments, including Kelvin&#x27;s, made Earth far too young.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Chunmei"><span class="who">Chunmei · Chapter 11</span><strong>Kelvin missed internal heat. Radioactivity, not only leftover heat, keeps Earth warm.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Chunmei"><span class="who">Chunmei · Chapter 11</span><strong>Needed physics: atomic structure, proton, isotopes, neutron, then radioactivity as a clock.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Chunmei"><span class="who">Chunmei · Chapter 11</span><strong>Radioactive clocks give an age of billions of years, not tens of millions.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch14"><h3>Chapter 14. Plate tectonics</h3><div class="index-list">
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 14</span><strong>The surface is plates of different sizes moving at different rates. Hot spots are treated as roughly fixed.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 14</span><strong>Consequences: mountains, trenches, and earthquakes at boundaries. Fossils match across oceans.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 14</span><strong>Today&#x27;s plate motions can be measured directly, far finer than the geologic record.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch15"><h3>Chapter 15. Fossils</h3><div class="index-list">
+<a class="row" data-who="Linda" href="https://phc1125.github.io/UnityOfScience-FossilsAreRare/"><span class="who">Linda · Chapter 15</span><strong>A fossil is a preserved remain or trace. Most dead organisms never fossilize.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Linda" href="https://phc1125.github.io/UnityOfScience-ShellsOnMountains/"><span class="who">Linda · Chapter 15</span><strong>Early scientific work includes marine shells found far inland.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Linda" href="https://phc1125.github.io/UnityOfScience-NamingDinosaurs/"><span class="who">Linda · Chapter 15</span><strong>Dinosaur discoveries turned scattered bones into a distinct extinct group.</strong><span class="tag">Page ready</span></a>
+</div></div>
+<div class="chapter" id="ch16"><h3>Chapter 16. Sauropods</h3><div class="index-list">
+<a class="row" data-who="Jiaxin" href="https://phc1125.github.io/UnityOfScience-SauropodQuestions/"><span class="who">Jiaxin · Chapter 16</span><strong>A case study: first appearance, size, locomotion, diet, breathing, temperature, disease, defense, and range.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Jiaxin" href="https://phc1125.github.io/UnityOfScience-BirdlikeBreathing/"><span class="who">Jiaxin · Chapter 16</span><strong>Giant herbivores on every continent. Bird-like air sacs are a plausible way to breathe with a long neck.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Jiaxin" href="https://phc1125.github.io/UnityOfScience-MixedEvidence/"><span class="who">Jiaxin · Chapter 16</span><strong>Evidence is mixed and often speculative: bone isotopes, tail-as-whip, growth lines, and egg clutches.</strong><span class="tag">Page ready</span></a>
+<a class="row" data-who="Jiaxin" href="https://phc1125.github.io/UnityOfScience-LargestLandAnimals/"><span class="who">Jiaxin · Chapter 16</span><strong>They remain the largest land animals known, and many questions are still open.</strong><span class="tag">Page ready</span></a>
+</div></div>
+<div class="chapter" id="ch17"><h3>Chapter 17. Demise of the dinosaurs</h3><div class="index-list">
+<div class="row" data-who="Xinyao"><span class="who">Xinyao · Chapter 17</span><strong>Non-bird dinosaurs vanish near 66 million years ago after a long dominance.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Xinyao"><span class="who">Xinyao · Chapter 17</span><strong>A thin boundary clay was rich in iridium, measured by neutron activation.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Xinyao"><span class="who">Xinyao · Chapter 17</span><strong>A large impact is the smoking gun. Extinction models tie it to global environmental collapse.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch18"><h3>Chapter 18. Darwin, Wallace, and Mendel</h3><div class="index-list">
+<div class="row" data-who="Jacky"><span class="who">Jacky · Chapter 18</span><strong>Life and Earth&#x27;s atmosphere changed each other. Neither can be understood alone.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Jacky"><span class="who">Jacky · Chapter 18</span><strong>Darwin and Wallace: descent with modification by natural selection, reached independently.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Jacky"><span class="who">Jacky · Chapter 18</span><strong>Mendel&#x27;s pea experiments: controlled breeding, clear traits, and stable ratios.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Jacky"><span class="who">Jacky · Chapter 18</span><strong>Rediscovery around 1900, and later statistical doubts that Mendel&#x27;s numbers look too clean.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch20"><h3>Chapter 20. DNA and heredity</h3><div class="index-list">
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 20</span><strong>By the mid-1950s, DNA, not protein, was accepted as the hereditary material.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 20</span><strong>Hershey-Chase: phosphorus-labeled DNA, not sulfur-labeled protein, entered the cell and directed new phage.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 20</span><strong>Watson, Crick, Franklin, and Wilkins: the double helix, and a hint of how it could copy itself.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch21"><h3>Chapter 21. Properties and functions of DNA</h3><div class="index-list">
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 21</span><strong>Meselson-Stahl: DNA replication is semi-conservative.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 21</span><strong>The genetic code maps DNA triplets to amino acids. Gamow&#x27;s early code failed.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 21</span><strong>Central dogma: DNA to messenger RNA to protein.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 21</span><strong>Only a small share of human DNA clearly codes for protein. Genome size does not track complexity.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 21</span><strong>Stretched out, the DNA in one human body is on the scale of the solar system.</strong><span class="note">No page yet</span></div>
+</div></div>
+<div class="chapter" id="ch22"><h3>Chapter 22. Origin of life and evolution</h3><div class="index-list">
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 22</span><strong>Life must store information, express it as proteins, and evolve. That is why origin comes after the DNA chapters.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 22</span><strong>The tree of life is a model built from living species, fossils, and DNA. Three domains: bacteria, archaea, eukaryotes.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 22</span><strong>Polar bears: few fossils, so DNA is used to time how fast they adapted to ice.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 22</span><strong>Whales are mammals, not fish. Fossils and development trace a land-mammal origin.</strong><span class="note">No page yet</span></div>
+<div class="row" data-who="Unassigned"><span class="who">Unassigned · Chapter 22</span><strong>Lenski&#x27;s E. coli experiment: identical populations watched for evolutionary change on a laboratory time scale.</strong><span class="note">No page yet</span></div>
+</div></div>
+<p class="note" style="margin-top:2rem">Chapters 9, 12, 13, and 19 were not in the shared folder, so they are not on the sheet.</p>
+</div></section>
 </main>
-<footer><div class="wrap"><p>Readings of Irwin Shapiro’s chapters. Paraphrase is marked by being outside quotation. Quoted lines stay close to his wording.</p></div></footer>
+<footer><div class="wrap"><p>From the Unity of Science signup sheet. A page exists only where the row says page ready.</p></div></footer>
+<script>
+const buttons = document.querySelectorAll(".filters button");
+const rows = document.querySelectorAll(".index-list .row");
+const chapters = document.querySelectorAll(".chapter");
+buttons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    const who = btn.dataset.who;
+    rows.forEach((row) => {
+      row.hidden = who !== "All" && row.dataset.who !== who;
+    });
+    chapters.forEach((ch) => {
+      ch.hidden = ![...ch.querySelectorAll(".row")].some((row) => !row.hidden);
+    });
+  });
+});
+</script>
 </body></html>
